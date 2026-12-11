@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 PARTIALS = SRC / "partials"
 SITE = "https://resourceramp.co"
-ASSET_VERSION = "20261211a"
+ASSET_VERSION = "20261211b"
 
 NAV_ITEMS = [
     ("founders", "/founders", "For founders"),
