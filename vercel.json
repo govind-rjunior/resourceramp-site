@@ -3,8 +3,9 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/partners", "destination": "/corporates", "permanent": true },
-    { "source": "/faq", "destination": "/#faq", "permanent": false },
-    { "source": "/contact", "destination": "/#contact", "permanent": false }
+    { "source": "/programme", "destination": "/incubation", "permanent": false },
+    { "source": "/faq", "destination": "/incubation#faq", "permanent": false },
+    { "source": "/contact", "destination": "/incubation#contact", "permanent": false }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [

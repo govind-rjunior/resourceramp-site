@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 PARTIALS = SRC / "partials"
 SITE = "https://resourceramp.co"
-ASSET_VERSION = "20261117d"
+ASSET_VERSION = "20261211a"
 
 NAV_ITEMS = [
     ("founders", "/founders", "For founders"),
@@ -27,7 +27,7 @@ NAV = """
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Resource Ramp home"><img src="/img/logo.png" alt="Resource Ramp" width="194" height="30"></a>
+    <a class="brand" href="/incubation" aria-label="Resource Ramp incubation home"><img src="/img/logo.png" alt="Resource Ramp" width="194" height="30"></a>
     <nav aria-label="Main">
       <ul class="nav-links" id="menu">
 {links}
@@ -37,6 +37,19 @@ NAV = """
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="/apply">Apply for Cohort 1</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+"""
+
+NAV_GATEWAY = """
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav nav-gate" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Resource Ramp home"><img src="/img/logo.png" alt="Resource Ramp" width="194" height="30"></a>
+    <div class="nav-cta">
+      <a class="nav-text" href="/incubation">Incubation<span> programme</span></a>
+      <a class="btn btn-primary btn-sm" href="/apply">Apply for Cohort 1</a>
     </div>
   </div>
 </header>
@@ -55,9 +68,10 @@ FOOTER = """
       <div>
         <h2 class="fh">Programme</h2>
         <ul>
+          <li><a href="/incubation">The programme</a></li>
           <li><a href="/founders">For founders</a></li>
           <li><a href="/founders#journey">How to apply</a></li>
-          <li><a href="/#faq">Questions and answers</a></li>
+          <li><a href="/incubation#faq">Questions and answers</a></li>
           <li><a href="/apply">Apply for Cohort 1</a></li>
         </ul>
       </div>
@@ -69,6 +83,7 @@ FOOTER = """
           <li><a href="/hub">The hub</a></li>
           <li><a href="/events">Events</a></li>
           <li><a href="/about">About</a></li>
+          <li><a href="/">Group businesses</a></li>
         </ul>
       </div>
       <div>
@@ -155,6 +170,8 @@ def build():
             for key, href, label in NAV_ITEMS
         )
         nav = NAV.replace("{links}", links).replace("{a_apply}", 'aria-current="page"' if active == "apply" else "")
+        if meta.get("nav") == "gateway":
+            nav = NAV_GATEWAY
         head = HEAD.format(title=meta["title"], description=meta["description"], canonical=canonical,
                            site=SITE, extra_head=meta.get("extra_head", ""), v=ASSET_VERSION)
         (ROOT / f"{slug}.html").write_text(head + nav + body + FOOTER.replace("{v}", ASSET_VERSION) + TAIL)
